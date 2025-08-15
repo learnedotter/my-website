@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ROR Draft</title>
+	<style>
+		:root { --bg:#0b0e14; --card:#121826; --muted:#9aa4b2; --text:#e5e7eb; --accent:#4f46e5; }
+		* { box-sizing: border-box; }
+		body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+		.container { max-width: 820px; margin: 40px auto; padding: 0 16px; }
+		.card { background: var(--card); border: 1px solid #1f2937; border-radius: 12px; padding: 24px; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+		h1 { margin: 0 0 12px; font-size: 26px; }
+		p.muted { color: var(--muted); margin-top: 4px; }
+		form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+		.full { grid-column: 1 / -1; }
+		label { display:block; font-weight: 600; margin-bottom: 6px; }
+		input[type="text"], input[type="email"], select, textarea, input[type="file"] { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #374151; background: #0f172a; color: var(--text); }
+		textarea { min-height: 100px; resize: vertical; }
+		button { appearance: none; border: 0; background: var(--accent); color: white; padding: 12px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+		.hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+		footer { margin-top: 14px; color: var(--muted); font-size: 13px; }
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="card">
+			<h1>ROR Draft</h1>
+			<p class="muted">Minimal, privacy-first: no storage, no third-party services beyond OpenAI. Upload a policy PDF and get a Reservation-of-Rights draft.</p>
+			<form action="/draft" method="post" enctype="multipart/form-data">
+				<div class="full">
+					<label for="matter_name">Matter name *</label>
+					<input type="text" id="matter_name" name="matter_name" required placeholder="e.g., Acme v. Smith (Claim 12345)">
+				</div>
+
+				<div>
+					<label for="jurisdiction">Jurisdiction *</label>
+					<input type="text" id="jurisdiction" name="jurisdiction" required placeholder="e.g., New York">
+				</div>
+
+				<div>
+					<label for="line_of_coverage">Line of coverage *</label>
+					<input type="text" id="line_of_coverage" name="line_of_coverage" required placeholder="e.g., CGL / D&O / EPLI">
+				</div>
+
+				<div>
+					<label for="duty_to_defend">Duty to defend *</label>
+					<select id="duty_to_defend" name="duty_to_defend" required>
+						<option value="" disabled selected>Select...</option>
+						<option value="Yes">Yes</option>
+						<option value="No">No</option>
+					</select>
+				</div>
+
+				<div>
+					<label for="email">Email (optional)</label>
+					<input type="email" id="email" name="email" placeholder="name@firm.com">
+				</div>
+
+				<div class="full">
+					<label for="exclusions">Exclusions (optional; comma-separated)</label>
+					<input type="text" id="exclusions" name="exclusions" placeholder="e.g., Prior Knowledge, Contractual Liability">
+				</div>
+
+				<div class="full">
+					<label for="notes">Notes (optional)</label>
+					<textarea id="notes" name="notes" placeholder="Key facts, dates, endorsements to consider"></textarea>
+					<div class="hint">We do not store your inputs. Content is used in-memory to produce the draft.</div>
+				</div>
+
+				<div class="full">
+					<label for="pdf">Policy PDF *</label>
+					<input type="file" id="pdf" name="pdf" accept="application/pdf" required>
+					<div class="hint">Only application/pdf. Max 25 MB. Scanned PDFs will be rejected for now (OCR coming).</div>
+				</div>
+
+				<div class="full">
+					<button type="submit">Generate Draft</button>
+				</div>
+			</form>
+			<footer>
+				<span>Headers on download will include <code>X-File-Hash</code> and <code>X-Work-Product</code>.</span>
+			</footer>
+		</div>
+	</div>
+</body>
+</html>
